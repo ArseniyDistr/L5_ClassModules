@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторная работа 5 - Классы и Модули</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+        }
+        .info {
+            background: #e8f4fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .console {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            margin-top: 20px;
+            min-height: 300px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Лабораторная работа 5</h1>
+        <h2>Классы и Модули в JavaScript</h2>
+        
+        <div class="info">
+            <h3>Вариант 18: Сотрудник (Employee)</h3>
+            <p><strong>Созданные классы:</strong></p>
+            <ul>
+                <li><strong>Employee</strong> - родительский класс сотрудника</li>
+                <li><strong>Manager</strong> - дочерний класс менеджера</li>
+            </ul>
+            <p>Откройте консоль браузера (F12) для просмотра результатов выполнения программы.</p>
+        </div>
+
+        <div class="console" id="output">
+            Результаты выполнения программы появятся здесь после загрузки страницы...
+        </div>
+    </div>
+
+    <script type="module">
+        import { Manager } from './Manager.js';
+
+        // Перехватываем console.log для вывода в HTML
+        const originalConsoleLog = console.log;
+        const outputElement = document.getElementById('output');
+        
+        console.log = function(...args) {
+            originalConsoleLog.apply(console, args);
+            outputElement.textContent += args.join(' ') + '\n';
+        };
+
+        // Запускаем демонстрацию
+        try {
+            // Создаем массив из 2 экземпляров класса Manager
+            const managers = [
+                new Manager("Иван Петров", 50000, true, "IT", 5, "middle"),
+                new Manager("Мария Сидорова", 75000, true, "Маркетинг", 12, "senior")
+            ];
+
+            console.log("=== Демонстрация работы класса Manager ===");
+
+            // Вызываем метод show для обоих экземпляров
+            managers.forEach((manager, index) => {
+                console.log(`\nМенеджер ${index + 1}:`);
+                manager.show();
+            });
+
+            console.log("\nПрограмма успешно выполнена! ✅");
+
+        } catch (error) {
+            console.log("Ошибка при выполнении программы: " + error.message);
+        }
+    </script>
+</body>
+</html>
